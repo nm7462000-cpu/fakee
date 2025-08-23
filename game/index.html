@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PhonePe Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="screen" id="loginScreen">
+    <h1 class="logo">PhonePe</h1>
+    <input type="text" id="mobileNumber" placeholder="Enter Mobile Number">
+    <button onclick="sendOTP()">Send OTP</button>
+    <div id="otpSection" style="display:none;">
+      <input type="text" id="otpInput" placeholder="Enter OTP">
+      <button onclick="verifyOTP()">Verify</button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="screen" id="dashboard" style="display:none;">
+    <h2>Welcome <span id="userNumber"></span></h2>
+    <p class="bank">Bank: Jammu & Kashmir Bank</p>
+    <p class="balance">Wallet Balance: ₹Unlimited</p>
+
+    <button onclick="showSendMoney()">Send Money</button>
+
+    <!-- Send Money Form -->
+    <div class="card" id="sendMoneyCard" style="display:none;">
+      <h3>Send Money to Paytm</h3>
+      <input type="text" id="payeeName" placeholder="Payee Name">
+      <input type="text" id="upiId" placeholder="UPI ID">
+      <input type="number" id="amount" placeholder="Amount">
+      <button onclick="makePayment()">Pay Now</button>
+    </div>
+  </div>
+
+  <!-- Success Screen -->
+  <div class="screen" id="successScreen" style="display:none;">
+    <div class="success-box">
+      <h2>✅ Payment Successful</h2>
+      <p>Paid ₹<span id="paidAmount"></span></p>
+      <p>To: <span id="paidName"></span></p>
+      <p>UPI ID: <span id="paidUpi"></span></p>
+      <p class="bank">Bank: Jammu & Kashmir Bank</p>
+      <button onclick="backToDashboard()">Back to Home</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
